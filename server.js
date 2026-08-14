@@ -5,7 +5,7 @@ require("dotenv").config();
 const { formatSearchResults } = require("./src/searchService");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.static("public"));
 
@@ -43,5 +43,5 @@ app.get("/api/search", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
